@@ -14,6 +14,16 @@ def health():
     return jsonify(status="ok")
 
 
+@bp.get("/livez")
+def live():
+    return jsonify(status="ok")
+
+
+@bp.get("/readyz")
+def ready():
+    return jsonify(status="ok")
+
+
 @bp.post("/invoke")
 def invoke():
     data = request.get_json(silent=True)

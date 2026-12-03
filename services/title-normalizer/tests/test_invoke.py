@@ -14,6 +14,13 @@ def test_health(client):
     assert response.get_json() == {"status": "ok"}
 
 
+@pytest.mark.parametrize("path", ["/livez", "/readyz"])
+def test_probe_endpoints(client, path):
+    response = client.get(path)
+    assert response.status_code == 200
+    assert response.get_json() == {"status": "ok"}
+
+
 @pytest.mark.parametrize(
     "raw, expected",
     [

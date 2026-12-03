@@ -31,6 +31,15 @@ def test_health(client):
     assert response.get_json() == {"status": "ok"}
 
 
+def test_create_app_uses_configmap_normalizer_url(monkeypatch):
+    monkeypatch.delenv("NORMALIZER_URL", raising=False)
+    monkeypatch.setenv("Normalizer_URL", "http://title-normalizer:5001")
+
+    app = create_app()
+
+    assert app.config["NORMALIZER"].base_url == "http://title-normalizer:5001"
+
+
 def test_list_starts_empty(client):
     assert client.get("/tasks").get_json() == []
 

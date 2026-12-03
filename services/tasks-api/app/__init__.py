@@ -14,7 +14,12 @@ def create_app(store=None, normalizer=None) -> Flask:
     app.config["NORMALIZER"] = (
         normalizer
         if normalizer is not None
-        else NormalizerClient(os.environ.get("NORMALIZER_URL", "http://localhost:5001"))
+        else NormalizerClient(
+            os.environ.get(
+                "NORMALIZER_URL",
+                os.environ.get("Normalizer_URL", "http://localhost:5001"),
+            )
+        )
     )
     app.register_blueprint(bp)
     init_metrics(app)
